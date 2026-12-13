@@ -6,13 +6,19 @@ Custom [Claude Code](https://claude.com/claude-code) skills.
 |---|---|
 | [move-session](move-session/) | Moves a session's history from the directory it was started in to the project directory it actually worked on |
 | [topic-guard](topic-guard/) | Hook: when a new message is unrelated to the session's ongoing work, Claude offers to `/clear` and continue in a fresh session |
+| [release](release/) | Commit, push, cut the next `<prefix>X.Y.Z` tag for each changed app in a tag-deployed repo, and watch CI |
+| [find-session](find-session/) | Search all past sessions by keyword (case/Turkish-insensitive) and print the `claude --resume` command |
 
 ## Install
 
 ```bash
 git clone https://github.com/EnsPzr/custom-skills.git ~/development/custom-skills
-ln -s ~/development/custom-skills/move-session ~/.claude/skills/move-session
+for s in move-session release find-session; do
+  ln -s ~/development/custom-skills/$s ~/.claude/skills/$s
+done
 ```
+
+`release` needs `git` and, for watching CI, the GitHub CLI (`gh`).
 
 ### move-session: SessionEnd hook
 
