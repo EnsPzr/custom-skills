@@ -10,7 +10,7 @@ Custom [Claude Code](https://claude.com/claude-code) skills.
 ## Install
 
 ```bash
-git clone https://github.com/<user>/custom-skills.git ~/development/custom-skills
+git clone https://github.com/EnsPzr/custom-skills.git ~/development/custom-skills
 ln -s ~/development/custom-skills/move-session ~/.claude/skills/move-session
 ```
 
